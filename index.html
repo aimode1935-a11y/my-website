@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavelle Beauty Salon | Luxury & Elegance</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --purple: #76518f;
+    --light-purple: #f4edf8;
+    --gold: #c6a15b;
+    --dark: #30233a;
+    --white: #fff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--dark);
+    background: #fff;
+    line-height: 1.6;
+}
+
+header {
+    background: white;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--purple);
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 27px;
+    color: var(--purple);
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    linear-gradient(90deg, #f4edf8 35%, #f4edf8cc 65%, transparent),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600')
+    center/cover;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    color: var(--purple);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 28px;
+    color: #594c60;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: var(--purple);
+    font-size: 36px;
+}
+
+.section-title p {
+    color: #887b8e;
+}
+
+.services {
+    background: #fff;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    padding: 30px 20px;
+    text-align: center;
+    background: var(--light-purple);
+    border-radius: 15px;
+    transition: .3s;
+    border-bottom: 3px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px #76518f18;
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.service-card h3 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.about {
+    background: var(--light-purple);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.about h2 {
+    color: var(--purple);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    margin-bottom: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+.testimonials {
+    background: var(--light-purple);
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.review {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.stars {
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.review h4 {
+    color: var(--purple);
+    margin-top: 18px;
+}
+
+.booking {
+    background: white;
+}
+
+.booking-container {
+    max-width: 700px;
+    margin: auto;
+    background: var(--light-purple);
+    padding: 35px;
+    border-radius: 20px;
+}
+
+form {
+    display: grid;
+    gap: 16px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--gold);
+    border-color: transparent;
+}
+
+form button {
+    width: 100%;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 45px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 8px 0;
+    color: #ddd;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 4px 15px #0003;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 10px #0001;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 60px 7%;
+        background-position: 60% center;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about img {
+        height: 280px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-grid img {
+        height: 180px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+
+@media(max-width: 400px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-container {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LAVELLE<span>.</span></div>
+
+    <button class="menu-btn" onclick="toggleMenu()"
+    aria-label="Toggle navigation">☰</button>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#booking">Book Now</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Discover Your <span>Natural Beauty</span></h1>
+
+        <p>
+            Experience luxury beauty treatments, professional
+            makeup and personalized care. Because you deserve
+            to feel beautiful every day.
+        </p>
+
+        <a href="#booking" class="btn">Book Appointment</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>Our Beauty Services</h2>
+        <p>Premium beauty care at affordable prices</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">💄</div>
+            <h3>Bridal Makeup</h3>
+            <p>Elegant and flawless bridal looks for your special day.</p>
+            <div class="price">Rs. 25,000</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💇‍♀️</div>
+            <h3>Hair Styling</h3>
+            <p>Professional haircuts, styling and blow dry.</p>
+            <div class="price">Rs. 2,500</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">✨</div>
+            <h3>Facial Treatment</h3>
+            <p>Refreshing facial treatments for glowing skin.</p>
+            <div class="price">Rs. 3,500</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💅</div>
+            <h3>Manicure & Pedicure</h3>
+            <p>Relaxing nail care and beautiful finishing.</p>
+            <div class="price">Rs. 2,000</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌸</div>
+            <h3>Hair Coloring</h3>
+            <p>Modern hair colors and beautiful transformations.</p>
+            <div class="price">Rs. 5,000</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧖‍♀️</div>
+            <h3>Skin Care</h3>
+            <p>Personalized skin care and beauty treatments.</p>
+            <div class="price">Rs. 4,000</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <img
+    src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900"
+    alt="Professional beauty salon">
+
+    <div>
+        <h2>Beauty Is Our Passion</h2>
+
+        <p>
+            Welcome to Lavelle Beauty Salon, your destination
+            for luxury beauty and self-care in Pakistan.
+        </p>
+
+        <p>
+            Our goal is to make every woman feel confident,
+            beautiful and special through personalized
+            beauty services and professional care.
+        </p>
+
+        <a href="#booking" class="btn">Visit Our Salon</a>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+
+    <div class="section-title">
+        <h2>Our Beauty Gallery</h2>
+        <p>A glimpse of beauty, elegance and creativity</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700"
+        alt="Professional makeup">
+
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700"
+        alt="Beauty salon interior">
+
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700"
+        alt="Beauty treatment">
+
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700"
+        alt="Nail beauty">
+
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700"
+        alt="Hair styling">
+
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=700"
+        alt="Beauty products">
+    </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+
+    <div class="section-title">
+        <h2>What Our Clients Say</h2>
+        <p>Love and trust from our beautiful customers</p>
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                Absolutely loved my makeup! The staff was
+                so professional and friendly. Highly recommended!
+            </p>
+            <h4>— Ayesha K.</h4>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                Beautiful salon and amazing services.
+                My facial experience was wonderful.
+            </p>
+            <h4>— Fatima R.</h4>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                I had my bridal makeup done here and
+                everything was perfect. Thank you!
+            </p>
+            <h4>— Sana M.</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+
+    <div class="section-title">
+        <h2>Book Your Appointment</h2>
+        <p>Let us make your day more beautiful</p>
+    </div>
+
+    <div class="booking-container">
+
+        <form id="bookingForm">
+
+            <input type="text" id="name"
+            placeholder="Your Full Name" required>
+
+            <input type="tel" id="phone"
+            placeholder="Phone Number" required>
+
+            <select id="service" required>
+                <option value="">Select a Service</option>
+                <option>Bridal Makeup</option>
+                <option>Hair Styling</option>
+                <option>Facial Treatment</option>
+                <option>Manicure & Pedicure</option>
+                <option>Hair Coloring</option>
+                <option>Skin Care</option>
+            </select>
+
+            <input type="date" id="date" required>
+
+            <select id="time" required>
+                <option value="">Select Appointment Time</option>
+                <option>10:00 AM</option>
+                <option>12:00 PM</option>
+                <option>02:00 PM</option>
+                <option>04:00 PM</option>
+                <option>06:00 PM</option>
+            </select>
+
+            <textarea id="message"
+            placeholder="Additional Message (Optional)"></textarea>
+
+            <button type="submit" class="btn">
+                Book Through WhatsApp
+            </button>
+
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>LAVELLE BEAUTY SALON</h2>
+
+    <p>Where Beauty Meets Elegance</p>
+
+    <p>📍 Pakistan</p>
+
+    <p>📞 +92 300 1234567</p>
+
+    <p>⏰ Monday - Saturday | 10 AM - 8 PM</p>
+
+    <p>© 2026 Lavelle Beauty Salon. All Rights Reserved.</p>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a class="whatsapp"
+href="https://wa.me/923001234567"
+target="_blank"
+rel="noopener"
+aria-label="Chat with us on WhatsApp">
+    ☎
+</a>
+
+<script>
+
+// Mobile Navigation
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar").classList.remove("active");
+    });
+});
+
+// Set minimum booking date to today
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// WhatsApp Booking Form
+document.getElementById("bookingForm").addEventListener("submit",
+function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const service = document.getElementById("service").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !phone || !service || !date || !time) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    // Replace with your actual salon WhatsApp number
+    const salonNumber = "923001234567";
+
+    const bookingMessage =
+`Hello Lavelle Beauty Salon!
+
+I would like to book an appointment.
+
+Name: ${name}
+Phone: ${phone}
+Service: ${service}
+Date: ${date}
+Time: ${time}
+Message: ${message || "None"}
+
+Please confirm my appointment. Thank you!`;
+
+    const whatsappURL =
+        "https://wa.me/" + salonNumber +
+        "?text=" + encodeURIComponent(bookingMessage);
+
+    window.open(whatsappURL, "_blank");
+});
+
+</script>
+
+</body>
+</html>
